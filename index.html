@@ -47,13 +47,20 @@
    PAGE LAYOUT (no font rules below this line)
    ========================================================= */
 :root {
-  --ink: #111111;
-  --ink-2: #555555;
-  --ink-3: #6b6b6b;
-  --rule: #d9d9d9;
-  --btn: #151515;
-  --placeholder: #d9d9d9;
-  --placeholder-2: #ececec;
+  --white: #ffffff;            /* White (Grey 0): page background, text and buttons on dark */
+  --grey-50: #f4f4f6;         /* Grey 50: hover fill */
+  --grey-100: #e1e1e9;         /* Grey 100: panels, partners strip */
+  --grey-150: #d9d9d9;         /* Grey 150: dividers, borders */
+  --grey-250: #b8b6c2;         /* Grey 250: utility bar hover, search placeholder */
+  --grey-550: #6b6b6b;         /* Grey 550: secondary text */
+  --grey-950: #111111;         /* Grey 950: body text, strong rules */
+  --violet-100: #e7e4f7;       /* Violet 100: footer headline, hero curves */
+  --violet-150: #d6d1f1;       /* Violet 150: footer links, contact, icons */
+  --violet-300: #ab9cff;       /* Violet 300: footer column headings, copyright */
+  --violet-400: #8e8ae9;       /* Violet 400: hero streaks */
+  --indigo-700: #4d446e;       /* Indigo 700: lines on Midnight Indigo */
+  --placeholder: var(--grey-150);
+  --placeholder-2: var(--grey-50);
   --page-x: 80px;        /* page side margin: 80 / 48 / 32 / 16 by breakpoint */
   /* Spacing system: every value is a multiple of 4 */
   --section-y: 64px;     /* top & bottom padding of every section (128px between sections) */
@@ -68,7 +75,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: #ffffff; color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--white); color: var(--grey-950); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 h1, p { margin: 0; }
 
@@ -86,10 +93,10 @@ h1, p { margin: 0; }
   background: var(--raapid-navy);                  /* Midnight Indigo #21154A */
   box-shadow: 0 0 0 100vmax var(--raapid-navy); clip-path: inset(0 -100vmax);   /* bleeds edge to edge beyond the container */
 }
-.header-top .utility a, .header-top .search-link { color: #ffffff; }
+.header-top .utility a, .header-top .search-link { color: var(--white); }
 .header-top .utility a { transition: color .15s ease; }
-.header-top .utility a:hover, .header-top .search-toggle:hover { color: #b8b6c2; text-decoration-color: #b8b6c2; }   /* hover: light grey on Midnight Indigo, 8.3 : 1 (passes AA and AAA) */
-.header-top .utility a:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
+.header-top .utility a:hover, .header-top .search-toggle:hover { color: var(--grey-250); text-decoration-color: var(--grey-250); }   /* hover: light grey on Midnight Indigo, 8.3 : 1 (passes AA and AAA) */
+.header-top .utility a:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
 .brand { display: block; flex: none; }
 .logo { display: block; height: 57px; width: auto; }   /* 44px + 30% */
 .utility { display: flex; align-items: center; gap: 40px; }
@@ -103,15 +110,15 @@ h1, p { margin: 0; }
 .util-search.is-open .search-toggle .icon-search { display: none; }
 .util-search.is-open .search-toggle .icon-close { display: block; }
 .util-search-input {
-  width: 0; opacity: 0; height: 32px; padding: 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .35); border-radius: 0;
-  background: transparent; color: #ffffff; outline: none; -webkit-appearance: none; appearance: none;
+  width: 0; opacity: 0; height: 32px; padding: 0; border: 0; border-bottom: 1px solid var(--indigo-700); border-radius: 0;
+  background: transparent; color: var(--white); outline: none; -webkit-appearance: none; appearance: none;
   transition: width .35s var(--spring-soft, ease), opacity .2s ease, padding .35s ease, border-color .15s ease;
 }
-.util-search-input::placeholder { color: #b8b6c2; opacity: 1; }             /* 8.3 : 1 on indigo */
+.util-search-input::placeholder { color: var(--grey-250); opacity: 1; }             /* 8.3 : 1 on indigo */
 .util-search-input::-webkit-search-cancel-button { display: none; }
 .util-search.is-open .util-search-input { width: 320px; opacity: 1; padding: 0 4px; }
-.util-search-input:focus { border-bottom-color: #ffffff; }
-.search-toggle:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
+.util-search-input:focus { border-bottom-color: var(--white); }
+.search-toggle:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
 @media (max-width: 640px) {                       /* phones: the field takes the strip; the other links step aside while it's open */
   .utility.is-searching > a { display: none; }
   .utility.is-searching { flex: 1; }
@@ -128,19 +135,19 @@ h1, p { margin: 0; }
    navy (or lifts to white on navy). Secondary = outline, Text link = text,
    both in the surface's accent colour.
    ========================================================= */
-:root { --raapid-violet: #5553d6; --raapid-navy: #21154a; }
-.rb-white  { --surface-bg: #ffffff; --rb-ring: var(--raapid-navy);
-             --rb-pri-bg: var(--raapid-violet); --rb-pri-fg: #ffffff; --rb-pri-bg-h: var(--raapid-navy); --rb-pri-fg-h: #ffffff;
-             --rb-sec-fg: var(--raapid-violet); --rb-sec-bd: var(--raapid-violet); --rb-sec-bg-h: var(--raapid-violet); --rb-sec-fg-h: #ffffff;
+:root { --raapid-violet: #5e58e0; --raapid-navy: #21154a; }   /* RAAPID Violet + Midnight Indigo, official kit values */
+.rb-white  { --surface-bg: var(--white); --rb-ring: var(--raapid-navy);
+             --rb-pri-bg: var(--raapid-violet); --rb-pri-fg: var(--white); --rb-pri-bg-h: var(--raapid-navy); --rb-pri-fg-h: var(--white);
+             --rb-sec-fg: var(--raapid-violet); --rb-sec-bd: var(--raapid-violet); --rb-sec-bg-h: var(--raapid-violet); --rb-sec-fg-h: var(--white);
              --rb-link-fg: var(--raapid-violet); }
-.rb-violet { --surface-bg: var(--raapid-violet); --rb-ring: #ffffff;
-             --rb-pri-bg: #ffffff; --rb-pri-fg: var(--raapid-navy); --rb-pri-bg-h: var(--raapid-navy); --rb-pri-fg-h: #ffffff;
-             --rb-sec-fg: #ffffff; --rb-sec-bd: #ffffff; --rb-sec-bg-h: #ffffff; --rb-sec-fg-h: var(--raapid-navy);
-             --rb-link-fg: #ffffff; }
-.rb-navy   { --surface-bg: var(--raapid-navy); --rb-ring: #ffffff;
-             --rb-pri-bg: var(--raapid-violet); --rb-pri-fg: #ffffff; --rb-pri-bg-h: #ffffff; --rb-pri-fg-h: var(--raapid-navy);
-             --rb-sec-fg: #ffffff; --rb-sec-bd: #ffffff; --rb-sec-bg-h: #ffffff; --rb-sec-fg-h: var(--raapid-navy);
-             --rb-link-fg: #ffffff; }
+.rb-violet { --surface-bg: var(--raapid-violet); --rb-ring: var(--white);
+             --rb-pri-bg: var(--white); --rb-pri-fg: var(--raapid-navy); --rb-pri-bg-h: var(--raapid-navy); --rb-pri-fg-h: var(--white);
+             --rb-sec-fg: var(--white); --rb-sec-bd: var(--white); --rb-sec-bg-h: var(--white); --rb-sec-fg-h: var(--raapid-navy);
+             --rb-link-fg: var(--white); }
+.rb-navy   { --surface-bg: var(--raapid-navy); --rb-ring: var(--white);
+             --rb-pri-bg: var(--raapid-violet); --rb-pri-fg: var(--white); --rb-pri-bg-h: var(--white); --rb-pri-fg-h: var(--raapid-navy);
+             --rb-sec-fg: var(--white); --rb-sec-bd: var(--white); --rb-sec-bg-h: var(--white); --rb-sec-fg-h: var(--raapid-navy);
+             --rb-link-fg: var(--white); }
 
 .rb {
   display: inline-flex; align-items: center; gap: 16px;
@@ -189,7 +196,7 @@ h1, p { margin: 0; }
    At the very top of the page it sits normally on solid white. */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: #ffffff;
+  background: var(--white);
   border-bottom: 1px solid transparent;
   transform: translateY(0);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
@@ -211,7 +218,7 @@ h1, p { margin: 0; }
 .nav-item { position: static; }
 .nav-trigger {
   display: inline-flex; align-items: center; gap: 8px;
-  background: none; border: 0; padding: 0; margin: 0; color: var(--ink); cursor: pointer;
+  background: none; border: 0; padding: 0; margin: 0; color: var(--grey-950); cursor: pointer;
   white-space: nowrap; height: 80px; position: relative;
 }
 .nav-trigger::after {                            /* active underline */
@@ -229,17 +236,17 @@ h1, p { margin: 0; }
 .mega {
   position: absolute; left: 0; right: 0; top: 100%;
   display: grid; grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr)); gap: 40px;
-  padding: 40px; background: #ffffff;
-  border: 1px solid var(--rule); border-top: 1px solid var(--ink);
+  padding: 40px; background: var(--white);
+  border: 1px solid var(--grey-150); border-top: 1px solid var(--grey-950);
   box-shadow: 0 24px 48px -24px rgba(17, 17, 17, .18);
 }
 .mega[hidden] { display: none; }
 .mega p { margin: 0; }
 .mega-title { color: var(--footer-accent); }
-.mega-desc { margin-top: 16px; color: var(--ink-3); max-width: 320px; }
-.mega-label { color: var(--ink-3); padding-bottom: 16px; margin-bottom: 8px !important; border-bottom: 1px solid var(--rule); }
+.mega-desc { margin-top: 16px; color: var(--grey-550); max-width: 320px; }
+.mega-label { color: var(--grey-550); padding-bottom: 16px; margin-bottom: 8px !important; border-bottom: 1px solid var(--grey-150); }
 .mega ul { list-style: none; margin: 0; padding: 0; }
-.mega-link { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; color: var(--ink); }
+.mega-link { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; color: var(--grey-950); }
 .primary-nav .mega a { white-space: normal; }
 .mega-link > span:not(.mega-icon) { flex: 1; min-width: 0; }
 .mega-icon { display: block; flex: none; width: 44px; height: 44px; object-fit: contain; }   /* icons-893745 (72px PNGs, sharp at 44px) */
@@ -247,19 +254,19 @@ h1, p { margin: 0; }
 .mega-link-title img, .mega-link-row > img:not(.mega-icon) { width: 13px; height: auto; flex: none; transition: transform .15s ease; }
 .mega-link:hover .mega-link-title img, .mega-link-row:hover > img { transform: translateX(4px); }
 .mega-link:hover .mega-link-title { text-decoration: underline; text-underline-offset: 4px; }
-.mega-link-desc { display: block; margin-top: 4px; color: var(--ink-3); }
+.mega-link-desc { display: block; margin-top: 4px; color: var(--grey-550); }
 
 /* About: intro column like the other menus; the five pages fill the remaining three columns (3 + 2) */
 .mega-about-list { grid-column: 2 / -1; }
-.mega-about-list ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: 1px solid var(--rule); }
-.mega-about-list li { border-bottom: 1px solid var(--rule); }
+.mega-about-list ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: 1px solid var(--grey-150); }
+.mega-about-list li { border-bottom: 1px solid var(--grey-150); }
 .mega-link-row { align-items: center; }
 .mega-link-row .mega-link-title { flex: 1; }
 
 /* ---------- Heading emphasis colour ---------- */
 :root { --brand-navy: #21154a; }   /* RAAPID logo navy */
 h1, h2, h3 { color: var(--brand-navy); }   /* all headings (light and bold words) */
-.labs h2, .labs h2 .t-h2-bold { color: #ffffff; }   /* Labs heading stays white on the violet band */
+.labs h2, .labs h2 .t-h2-bold { color: var(--white); }   /* Labs heading stays white on the violet band */
 
 /* ---------- Section rhythm (applies to every section) ---------- */
 main > section.container { padding-top: var(--section-y); padding-bottom: var(--section-y); }
@@ -286,10 +293,10 @@ main > section.container.hero-section { padding-bottom: 0; }   /* the scroll cue
   width: max-content; margin: var(--section-y) auto 0; text-decoration: none; flex: none;   /* at least 64px below the CTA */
 }
 .scroll-cue-label { color: var(--brand-navy); }   /* identical to the eyebrow labels: t-eyebrow, navy, no extra tracking */
-.scroll-cue-line { position: relative; width: 1px; height: 32px; background: var(--rule); overflow: hidden; }
+.scroll-cue-line { position: relative; width: 1px; height: 32px; background: var(--grey-150); overflow: hidden; }
 .scroll-cue-line::after {
   content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 12px;
-  background: linear-gradient(to bottom, rgba(94, 88, 224, 0), #5e58e0);
+  background: linear-gradient(to bottom, var(--grey-150), var(--raapid-violet));
   animation: scroll-cue 2.2s cubic-bezier(.6, 0, .4, 1) infinite;
 }
 @keyframes scroll-cue { 0% { transform: translateY(-12px); } 100% { transform: translateY(32px); } }
@@ -300,7 +307,7 @@ main > section.container.hero-section { padding-bottom: 0; }   /* the scroll cue
 @media (max-width: 640px) { .scroll-cue { display: none; } }   /* phones: the page already reads as a scroll */
 @media (max-width: 960px) { .hero { width: auto; } }   /* tablets and phones: full width */
 .hero .lede { max-width: none; margin-left: auto; margin-right: auto; text-wrap: balance; }   /* full 8-column measure, lines balanced so the last line isn't a stub */
-.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--ink-3); margin-bottom: var(--space-item); }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--grey-550); margin-bottom: var(--space-item); }
 .eyebrow .icon-pentagon { display: block; width: 10px; height: auto; flex: none; }
 .hero h1 { max-width: none; text-wrap: balance; }   /* spans the 8 columns; lines balanced, no forced breaks */
 
@@ -321,7 +328,7 @@ main > section.container.hero-section { padding-bottom: 0; }   /* the scroll cue
 @keyframes line-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .split-head .ln-in { animation: none; } .js .split-head:not(.is-split) { opacity: 1; } }
 .tagline { margin-top: var(--space-item); }   /* heading → the three words: 24px (was 48px) */
-.lede { margin-top: var(--space-close); max-width: 760px; color: var(--ink-2); }
+.lede { margin-top: var(--space-close); max-width: 760px; color: var(--grey-550); }
 .hero .rb { margin-top: var(--space-item); }   /* paragraph → CTA: 24px (was 48px) */
 /* Abstract background: a soft violet glow behind the copy, and thin curves sweeping in from both edges.
    Small streaks of light travel along the curves towards the copy; the curves fade out before they reach the text. */
@@ -338,14 +345,14 @@ main > section.container.hero-section { padding-bottom: 0; }   /* the scroll cue
           mask-image: linear-gradient(90deg, #000 0, #000 12%, transparent 30%, transparent 70%, #000 88%, #000 100%);
 }
 .hero-lines path { fill: none; vector-effect: non-scaling-stroke; }
-.hero-lines-base path { stroke: rgba(94, 88, 224, .16); stroke-width: 1; }
+.hero-lines-base path { stroke: var(--violet-100); stroke-width: 1; }
 .hero-lines-flow path {
-  stroke: #5e58e0; stroke-width: 2; stroke-linecap: round; opacity: .7;
+  stroke: var(--violet-400); stroke-width: 2; stroke-linecap: round;
   stroke-dasharray: 36 964; stroke-dashoffset: 1000;
   animation: hero-flow 10s linear infinite;
 }
 @keyframes hero-flow { to { stroke-dashoffset: 0; } }
-.hero-lines .hero-pent { fill: #cede00; stroke: none; }   /* right side: Signal Green pentagons (eyebrow size, 10px) travelling outwards along the curves */
+.hero-lines .hero-pent { fill: var(--signal-green); stroke: none; }   /* right side: Signal Green pentagons (eyebrow size, 10px) travelling outwards along the curves */
 @media (prefers-reduced-motion: reduce) { .hero-glow, .hero-lines-flow path { animation: none; } .hero-lines-flow, .hero-pents { display: none; } }
 
 /* ---------- Stats ---------- */
@@ -353,7 +360,7 @@ main > section.container.hero-section { padding-bottom: 0; }   /* the scroll cue
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap);
   /* V006: no rule above the stats (and no padding that sat under it) */
 }
-.stat-value { padding-bottom: var(--space-item); border-bottom: 1px solid var(--ink); }
+.stat-value { padding-bottom: var(--space-item); border-bottom: 1px solid var(--grey-950); }
 
 /* Stat numbers: RAAPID violet + slot-machine ("jackpot") digit roll when the row scrolls into view */
 .stats .stat-value { color: var(--raapid-violet); }
@@ -377,19 +384,19 @@ main > section.container.hero-section { padding-bottom: 0; }   /* the scroll cue
 @media (prefers-reduced-motion: reduce) {
   .roll-strip, .roll-suffix { transition: none; }
 }
-.stat-label { margin-top: var(--space-close); color: var(--ink-3); transition: color .15s ease; }
-.stat:hover .stat-label { color: var(--ink); }
+.stat-label { margin-top: var(--space-close); color: var(--grey-550); transition: color .15s ease; }
+.stat:hover .stat-label { color: var(--grey-950); }
 
 /* ---------- Recognition ticker ---------- */
 :root {
-  --ticker-from: #24189a;   /* deep indigo (left edge of screenshot) */
-  --ticker-to:   #7c7aff;   /* soft violet (right edge of screenshot) */
+  --ticker-from: var(--raapid-navy);   /* Midnight Indigo (kit) */
+  --ticker-to: var(--raapid-violet);   /* RAAPID Violet (kit) */
 }
 main > section.ticker-wrap { max-width: none; padding-left: 0; padding-right: 0; }   /* edge to edge */
 .ticker {
   overflow: hidden;
   background: linear-gradient(90deg, var(--ticker-from) 0%, var(--ticker-to) 100%);
-  color: #ffffff;
+  color: var(--white);
 }
 .ticker-track {
   display: flex; width: max-content;
@@ -401,7 +408,6 @@ main > section.ticker-wrap { max-width: none; padding-left: 0; padding-right: 0;
   gap: 56px; padding: 24px 28px;
 }
 .ticker-item { white-space: nowrap; }
-.ticker-sep { opacity: .9; }
 @keyframes ticker-scroll {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -475,21 +481,21 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 @keyframes icon-float  { from { transform: translateY(0); } to { transform: translateY(-6px); } }
 @keyframes icon-shadow { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(.8); opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .pillar-icon, .pillar::before { animation: none; } }
-.pillar-text { margin-top: var(--space-close); max-width: 580px; color: var(--ink-3); }
-.difference-note { margin-top: var(--head-gap); padding-top: var(--space-item); border-top: 1px solid var(--rule); color: var(--ink-3); }
+.pillar-text { margin-top: var(--space-close); max-width: 580px; color: var(--grey-550); }
+.difference-note { margin-top: var(--head-gap); padding-top: var(--space-item); border-top: 1px solid var(--grey-150); color: var(--grey-550); }
 
 /* ---------- How RAAPID Delivers (platform) ---------- */
 .platform-head { text-align: center; max-width: 1040px; margin: 0 auto; }
 .platform-head .eyebrow { justify-content: center; }
 .platform-head h2 { margin: 0; }
-.platform-lede { max-width: 920px; margin: var(--space-item) auto 0; color: var(--ink); }
+.platform-lede { max-width: 920px; margin: var(--space-item) auto 0; color: var(--grey-950); }
 
 /* ---------- Platform infographic (Figma: infographic-101) ----------
    Diagram text uses the diagram's own styles from Figma (not the page tokens).
    Desktop: 1090 × 720 canvas, positions taken from the Figma frame.
    Tiles are flat squares drawn in isometric view with matrix(); layers rise in on scroll. */
 .ig {
-  --ig-ink: #1e1e1e; --ig-ink-2: #6e6e6e; --ig-rule: #8c8c8c;
+  --ig-ink: var(--grey-950); --ig-ink-2: var(--grey-550); --ig-rule: var(--grey-150);
   --ig-head: var(--brand-navy);                            /* headings + item titles: navy, like the rest of the page */
   --iso: matrix(0.866025, -0.5, 0.866025, 0.5, 0, 0);       /* top face, edges at ±30° */
   --iso-r: matrix(0.866025, 0.5, -0.866025, 0.5, 0, 0);     /* ticks + left dot */
@@ -503,8 +509,8 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .ig-workflows { left: 1px; top: 0; width: 225px; }
 .ig-intel { left: 866px; top: 2px; width: 224px; }
 .ig-h {
-  margin: 0; padding-bottom: 24px; border-bottom: 2px solid var(--ig-ink);
-  font: 700 32px/23px var(--raapid-font); text-transform: uppercase; color: var(--ig-head); white-space: nowrap;
+  margin: 0; padding-bottom: 15px; border-bottom: 2px solid var(--ig-ink);   /* 15px keeps the underline where the connector lines attach (the kit token has 32px leading vs the old 23px) */
+  color: var(--ig-head); white-space: nowrap;   /* type: t-h4-bold-upper (kit) */
 }
 .ig-list { list-style: none; margin: 27px 0 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
 .ig-list li { display: flex; flex-direction: column; gap: 5px; padding-bottom: 10px; border-bottom: 1px solid var(--ig-rule); }
@@ -512,13 +518,13 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 /* small pulsing hotspot at the right end of each workflow / intelligence item, level with its title */
 .ig-list li { position: relative; padding-right: 20px; }
 .ig-list li::after {                              /* the dot */
-  content: ""; position: absolute; right: 2px; top: 6px; width: 7px; height: 7px; border-radius: 50%;
-  background: #5e58e0;
+  content: ""; position: absolute; right: 2px; top: 10.5px; width: 7px; height: 7px; border-radius: 50%;   /* centred on the 28px title line */
+  background: var(--raapid-violet);
 }
 .ig-list li::before {                             /* the pulse: a RAAPID violet outline growing out from the dot, solid at first, gone at its edge */
-  content: ""; position: absolute; right: 5.5px; top: 9.5px; translate: 50% -50%;   /* centred on the dot */
+  content: ""; position: absolute; right: 5.5px; top: 14px; translate: 50% -50%;   /* centred on the dot */
   width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box;
-  border: 1.5px solid #5e58e0; opacity: 0; pointer-events: none;
+  border: 1.5px solid var(--raapid-violet); opacity: 0; pointer-events: none;
   animation: ig-ping-4 4s cubic-bezier(.2, .6, .35, 1) infinite;
 }
 /* one topic after the other: each ring takes 1s, the next topic starts as it ends; the list repeats once every topic has pinged */
@@ -532,8 +538,8 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .ig-list li.is-active::before { animation: none; width: 15px; height: 15px; opacity: 1; }   /* steady outline while its layer is open */
 @media (prefers-reduced-motion: reduce) { .ig-list li::before { animation: none; opacity: 0; } }
 .ig-workflows .ig-list li { width: 217px; }
-.ig-t { font: 700 20px/20px var(--raapid-font); color: var(--ig-head); }
-.ig-s { font: 400 16px/20px var(--raapid-font); color: var(--ig-ink-2); }
+.ig-t { color: var(--ig-head); }   /* type: t-body-m-bold (kit) */
+.ig-s { color: var(--ig-ink-2); }   /* type: t-body-xs-regular (kit) */
 
 /* Enterprise foundation */
 /* Enterprise foundation: each pillar carries its own name on the floor at its foot (iso, like the layer labels).
@@ -641,22 +647,22 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 /* ---------- Who RAAPID Serves: band heading · two audience columns · partners strip ---------- */
 .serves > * { max-width: 1090px; margin-left: auto; margin-right: auto; }   /* same width as the infographic above */
 .sv-band {
-  padding: var(--space-group) 48px; color: #ffffff; margin-top: 0;
+  padding: var(--space-group) 48px; color: var(--white); margin-top: 0;
   background: var(--sv-band-img) right center / auto 100% no-repeat, var(--sv-band-bg);   /* banner at band height, anchored right; its left edge melts into the matching flat fill */
 }
 /* option B: plain heading on white, inset to the same 1090px width as its columns (via .serves > *) */
 .sv-head .serves-title { margin: 0; }
 .serves--thumbs .sv-cols { margin-top: var(--head-gap); }   /* same heading-to-content gap as the other sections */
-.sv-band .eyebrow { color: #ffffff; }
+.sv-band .eyebrow { color: var(--white); }
 .sv-band .icon-pentagon { filter: brightness(0) invert(1); }   /* white pentagon on the band */
-.sv-band .serves-title, .sv-band .serves-title .t-h1-bold { color: #ffffff; margin: 0; }
+.sv-band .serves-title, .sv-band .serves-title .t-h1-bold { color: var(--white); margin: 0; }
 .sv-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--grid-gap) * 2); margin-top: var(--space-group); }   /* 64px between the columns (48px on smaller screens) */
 .sv-col { display: flex; flex-direction: column; }
 .sv-media { position: relative; margin: 0 0 var(--space-item); }   /* option B: buyer image as wide as the list, eyebrow inside it */
 .sv-thumb { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }   /* buyer images (1080 x 408, 2x): artwork on the right, clear space top-left for the eyebrow */
 .sv-media .eyebrow { position: absolute; top: var(--space-item); left: var(--space-item); margin: 0; }
 /* option C: eyebrow and heading sit inside the buyer image; the image fades at the bottom into its own grey, which extends the panel down to hold the heading */
-.sv-panel { display: flex; flex-direction: column; background: var(--panel-bg, #e2e1e4); }
+.sv-panel { display: flex; flex-direction: column; background: var(--panel-bg, var(--grey-100)); }
 .sv-panel .sv-thumb { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
 .sv-panel h3 { position: relative; margin: -48px 0 0; padding: 0 var(--space-item) var(--space-item); }
 .serves--inset .sv-list { margin-top: var(--space-item); }
@@ -675,17 +681,17 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   .serves--short .sv-panel--fit h3 { max-width: none; }
 }
 .sv-col h3 { margin: 0; max-width: 480px; }
-.sv-text { margin: var(--space-item) 0 0; max-width: 460px; color: var(--ink-3); }
-.sv-list { list-style: none; margin: var(--space-group) 0 0; padding: 0; border-top: 1px solid var(--rule); border-bottom: 2px solid var(--ink); }
-.sv-list li + li { border-top: 1px solid var(--rule); }
-.sv-list a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-item); padding: var(--space-item) var(--space-item) var(--space-item) 16px; color: var(--ink); transition: background-color .15s ease; }
+.sv-text { margin: var(--space-item) 0 0; max-width: 460px; color: var(--grey-550); }
+.sv-list { list-style: none; margin: var(--space-group) 0 0; padding: 0; border-top: 1px solid var(--grey-150); border-bottom: 2px solid var(--grey-950); }
+.sv-list li + li { border-top: 1px solid var(--grey-150); }
+.sv-list a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-item); padding: var(--space-item) var(--space-item) var(--space-item) 16px; color: var(--grey-950); transition: background-color .15s ease; }
 .sv-list a:hover { background: var(--serve-hover); text-decoration: none; }
-.sv-arrow { width: 15px; height: 13px; flex: none; color: var(--ink); transition: transform .15s ease; }
+.sv-arrow { width: 15px; height: 13px; flex: none; color: var(--grey-950); transition: transform .15s ease; }
 .sv-list a:hover .sv-arrow { transform: translateX(4px); color: var(--raapid-violet); }
-.sv-more { align-self: flex-start; margin-top: var(--space-item); }   /* tertiary CTA, left-aligned under each list */
-.sv-partners { margin-top: var(--space-group); padding: var(--space-group) 48px; background: #e9e9eb; color: var(--brand-navy); }
+.sv-more { align-self: flex-start; margin-top: var(--space-item); margin-left: 16px; }   /* tertiary CTA, inset 16px to line up with the list text above */
+.sv-partners { margin-top: var(--space-group); padding: var(--space-group) 48px; background: var(--grey-100); color: var(--brand-navy); }
 .sv-partners p { margin: 0; }
-.sv-partners .t-body-l-light { color: var(--ink); margin-top: 4px; }
+.sv-partners .t-body-l-light { color: var(--grey-950); margin-top: 4px; }
 .sv-partners-link { color: var(--brand-navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .sv-partners-link:hover { color: var(--raapid-violet); }
 @media (max-width: 960px) {
@@ -706,18 +712,17 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   display: flex; flex-direction: column; justify-content: flex-end;
   color: var(--brand-navy); outline: none; cursor: pointer;          /* dark text on the light lavender artwork */
 }
-.serve-card:focus-visible { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--raapid-violet); }
+.serve-card:focus-visible { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--raapid-violet); }
 .serve-photo {
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
   object-fit: cover; object-position: center top;   /* glass shapes stay at the top of the card */
-  background: #ebe7fb; border-radius: 0;           /* image's lavender while it loads */
+  border-radius: 0;
   transition: transform .6s cubic-bezier(.2, .8, .2, 1);
 }
 .serve-card:hover .serve-photo, .serve-card.open .serve-photo { transform: scale(1.04); }
-:root { --serve-hover: #f4f4f6; }            /* light grey (same grey as the partners strip) */
+:root { --serve-hover: var(--grey-50); }
 .serve-card::before {                       /* resting state: soft lavender veil behind the headline */
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(241, 238, 252, 0) 40%, rgba(241, 238, 252, .85) 100%);
 }
 .serve-card::after {                        /* hover / open: solid light grey fills the card */
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -730,16 +735,16 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   position: absolute; top: 48px; left: 48px; right: 48px; margin: 0; color: var(--raapid-violet);
 }
 .serve-content h3 { margin: 0; max-width: 560px; }
-.serve-hint { margin-top: var(--space-item); color: var(--ink-2); }
+.serve-hint { margin-top: var(--space-item); color: var(--grey-550); }
 .serve-card:hover .serve-hint, .serve-card:focus-within .serve-hint, .serve-card.open .serve-hint { display: none; }
 .serve-reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .25s ease; }
 .serve-reveal > div { overflow: hidden; }
 .serve-card:hover .serve-reveal, .serve-card:focus-within .serve-reveal, .serve-card.open .serve-reveal { grid-template-rows: 1fr; opacity: 1; }
-.serve-text { margin-top: var(--space-close); max-width: 560px; color: var(--ink-2); }
-.serve-list { list-style: none; margin: var(--space-item) 0 0; padding: 0; border-top: 1px solid rgba(33, 21, 74, .16); }
+.serve-text { margin-top: var(--space-close); max-width: 560px; color: var(--grey-550); }
+.serve-list { list-style: none; margin: var(--space-item) 0 0; padding: 0; border-top: 1px solid var(--grey-150); }
 .serve-list a {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 16px 0; border-bottom: 1px solid rgba(33, 21, 74, .16); color: var(--brand-navy);
+  padding: 16px 0; border-bottom: 1px solid var(--grey-150); color: var(--brand-navy);
 }
 .serve-arrow { width: 15px; height: 13px; flex: none; color: var(--raapid-violet); transition: transform .15s ease; }
 .serve-list a:hover .serve-arrow { transform: translateX(4px); }
@@ -748,10 +753,10 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
 .partners-line {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-item); flex-wrap: wrap;
   margin-top: var(--grid-gap); padding: var(--space-item) 0;
-  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  border-top: 1px solid var(--grey-150); border-bottom: 1px solid var(--grey-150);
 }
-.partners-line p { margin: 0; color: var(--ink-2); }
-.partners-line .t-body-s-bold { color: var(--ink); }
+.partners-line p { margin: 0; color: var(--grey-550); }
+.partners-line .t-body-s-bold { color: var(--grey-950); }
 .partners-link { white-space: nowrap; }
 
 /* ---------- Why Trust RAAPID ---------- */
@@ -768,10 +773,10 @@ main > section.clients { max-width: none; padding-left: 0; padding-right: 0; }
   grid-column: 4; grid-row: 1 / 3; align-self: center;
   display: flex; flex-direction: column; gap: var(--space-group);   /* clear space between stories (48px) */
 }
-.trust-stat { padding-top: var(--space-item); border-top: 1px solid var(--rule); }   /* the rule now opens each story, so figure + description + link read as one unit */
+.trust-stat { padding-top: var(--space-item); border-top: 1px solid var(--grey-150); }   /* the rule now opens each story, so figure + description + link read as one unit */
 .trust-stat:first-child { padding-top: 0; border-top: 0; }   /* no rule above the first story; rules only separate stories */
 .trust-stat p { margin: 0; }
-.trust-desc { margin-top: var(--space-close) !important; max-width: 560px; color: var(--ink-3); }
+.trust-desc { margin-top: var(--space-close) !important; max-width: 560px; color: var(--grey-550); }
 .story-link { display: flex; margin-top: var(--space-close); }   /* sits close under its description: the last line of the story */
 
 /* ---------- RAAPID Labs: full-bleed photo band, copy on top (V006) ----------
@@ -783,15 +788,15 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   min-height: clamp(520px, 41.4vw, 760px);          /* the photo's own proportion (2560 × 1060) */
   padding-block: 96px;
   padding-inline: max(var(--page-x), calc((100% - var(--max)) / 2 + var(--page-x)));   /* copy lines up with every other section */
-  color: #ffffff;
+  color: var(--white);
   background:
     linear-gradient(90deg, rgba(14, 10, 30, .6) 0%, rgba(14, 10, 30, .35) 40%, rgba(14, 10, 30, 0) 70%),   /* deepens the left so the copy reads */
     url("img-raapid-labs-372629.webp") right center / cover no-repeat,
-    #1b1b1c;
+    var(--raapid-navy);
 }
 .labs-title { grid-column: 1 / span 6; margin: 0; text-wrap: balance; }
 .labs-side { grid-column: 1 / span 6; margin-top: var(--space-item); }
-.labs-text { margin: 0; color: #ffffff; max-width: 520px; }
+.labs-text { margin: 0; color: var(--white); max-width: 520px; }
 .labs .rb { margin-top: var(--space-item); }
 
 /* ---------- Building the next (news) ---------- */
@@ -805,15 +810,15 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   column-gap: var(--grid-gap); align-items: stretch;
 }
 .news-card { cursor: pointer; }
-.news-card--lead { display: flex; flex-direction: column; border-top: 1px solid var(--rule); padding-top: var(--space-item); }
+.news-card--lead { display: flex; flex-direction: column; border-top: 1px solid var(--grey-150); padding-top: var(--space-item); }
 .news-card--lead .news-body { padding-bottom: var(--space-item); }
 .news-card--lead .news-media { aspect-ratio: 16 / 10; }
 .news-media { overflow: hidden; }
 
-.news-side { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.news-side { display: flex; flex-direction: column; border-top: 1px solid var(--grey-150); }
 .news-side .news-card {
   flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--grid-gap);
-  padding: var(--space-item) 0; border-bottom: 1px solid var(--rule);
+  padding: var(--space-item) 0; border-bottom: 1px solid var(--grey-150);
 }
 .news-side .news-body { display: flex; flex-direction: column; justify-content: space-between; }   /* headline top, link bottom */
 .news-side .news-media { height: 100%; min-height: 160px; }
@@ -825,8 +830,8 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .news-card.is-hover .news-img { transform: scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .news-img { transition: none; } }
 
-.news-card p { margin: 0; color: var(--ink); }
-.news-lead { color: var(--ink-3); }
+.news-card p { margin: 0; color: var(--grey-950); }
+.news-lead { color: var(--grey-550); }
 .news-card--lead p { max-width: 640px; }
 .news-link {
   display: inline-flex; align-self: flex-start;     /* no rule above the link */
@@ -838,13 +843,12 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   --footer-accent: var(--brand-navy);          /* menu panel titles (light background) */
   --footer-bg: var(--brand-navy);
   /* Solid lavender tints of the navy (not pure white / alpha white) so the footer stays calm.
-     Contrast: on #1a0649 / on the brightest violet glow at the base (#3a3097). All pass WCAG AA. */
-  --footer-text-strong: #ffffff;                /* hover only: 18 / 10.2 */
-  --footer-text: #e7e4f7;                       /* footer heading: 14.4 / 8.2 */
-  --footer-text-head: #f6f4f4;                  /* column heads (True White): 16.4 / 9.4 */
-  --footer-text-2: #d6d1f1;                     /* links, contact, icons, legal links: 12.2 / 9.0 */
-  --footer-text-3: #ab9cff;                     /* meta (copyright): same light violet as the column headings, 7.7 / 5.6 */
-  --footer-rule: rgba(255, 255, 255, .16);
+     Contrast: on Midnight Indigo #21154a / on the brightest violet glow at the base. All pass WCAG AA. */
+  --footer-text-strong: var(--white);                /* hover only: 18 / 10.2 */
+  --footer-text: var(--violet-100);                       /* footer heading: 14.4 / 8.2 */
+  --footer-text-2: var(--violet-150);                     /* links, contact, icons, legal links: 12.2 / 9.0 */
+  --footer-text-3: var(--violet-300);                     /* meta (copyright): same light violet as the column headings, 7.7 / 5.6 */
+  --footer-rule: var(--indigo-700);
 }
 .site-footer {
   position: relative; overflow: hidden; isolation: isolate; color: var(--footer-text-2);
@@ -853,8 +857,8 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   margin: var(--section-y) 0 0; border-radius: 0;   /* top margin + section padding above = same gap as between sections; flush on the bottom edge */
   --art-w: min(56%, 960px);                      /* artwork size: top-right corner only */
   background:
-    radial-gradient(120% 60% at 50% 115%, rgba(85, 83, 214, .75) 0%, rgba(85, 83, 214, 0) 70%),   /* violet glow at the base of the footer */
-    #1a0649;                                     /* matches the artwork's edge colour */
+    radial-gradient(120% 60% at 50% 115%, rgba(94, 88, 224, .75) 0%, rgba(94, 88, 224, 0) 70%),   /* violet glow at the base of the footer */
+    var(--raapid-navy);                          /* Midnight Indigo #21154A (kit) */
 }
 /* Artwork: glass shapes tucked into the top-right corner, fading out at the left and bottom */
 .site-footer::before {
@@ -880,10 +884,6 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .footer-title { grid-column: 1 / span 8; margin: 0;   /* now the first thing in the footer */
   color: var(--footer-text); text-wrap: balance; }
 .footer-cta { grid-column: 1 / -1; justify-self: start; margin-top: var(--space-group); }   /* under the footer heading, left-aligned */
-.site-footer .footer-cta {                      /* white fill on navy for maximum contrast (16.5 : 1) */
-  --rb-pri-bg: #ffffff; --rb-pri-fg: var(--brand-navy);
-  --rb-pri-bg-h: var(--raapid-violet); --rb-pri-fg-h: #ffffff;
-}
 
 .footer-links {
   grid-column: 1 / -1;                          /* page links spread across all 12 columns */
@@ -892,10 +892,10 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   margin-top: var(--head-gap); padding-top: var(--space-group); border-top: 1px solid var(--footer-rule);
 }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-close); }
-.footer-head { margin: 0 0 var(--space-item); color: #ab9cff; }   /* column headings: light violet, 7.7 : 1 on the footer navy */
+.footer-head { margin: 0 0 var(--space-item); color: var(--violet-300); }   /* column headings: light violet, 7.7 : 1 on the footer navy */
 .footer-col a { color: var(--footer-text-2); transition: color .15s ease; }
 .footer-col a:hover { color: var(--footer-text-strong); text-decoration: underline; text-underline-offset: 4px; }
-.footer-col-pages a { color: var(--footer-text-2); }   /* top-level pages: same #D6D1F1 as the other footer links */
+.footer-col-pages a { color: var(--footer-text-2); }   /* top-level pages: same var(--violet-150) as the other footer links */
 .footer-contact a { white-space: nowrap; }
 :root { --signal-green: #cede00; }
 .social-list { flex-direction: row !important; flex-wrap: wrap; gap: var(--space-close) !important; margin-top: var(--space-item) !important; }
@@ -929,7 +929,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .footer-legal a:hover { color: var(--footer-text-strong); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Sub-heading colour (light backgrounds only) ----------
-   Headings + sub-headings = navy; body copy stays neutral (--ink / --ink-2 / --ink-3). */
+   Headings + sub-headings = navy; body copy stays neutral (--grey-950 / --grey-550). */
 .eyebrow,
 .tagline,
 .trust-stat .t-h2-bold,
@@ -965,7 +965,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   .labs { padding-block: 80px; min-height: 0;
     background:
       linear-gradient(90deg, rgba(14, 10, 30, .7) 0%, rgba(14, 10, 30, .45) 60%, rgba(14, 10, 30, .2) 100%),   /* narrower: copy runs over more of the photo */
-      url("img-raapid-labs-372629.webp") 70% center / cover no-repeat, #1b1b1c; }
+      url("img-raapid-labs-372629.webp") 70% center / cover no-repeat, var(--raapid-navy); }
   .labs-title, .labs-side { grid-column: 1 / -1; }
   .labs-side { margin-top: var(--space-item); }
   .news-grid { grid-template-columns: 1fr; row-gap: var(--space-group); }
@@ -992,11 +992,9 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   .serve-content { padding: 28px 20px; }
   .serve-label { top: 28px; left: 20px; right: 20px; }
   /* Phones: card headline steps down to 36/36 (H3 size) so "reimbursement." fits */
-  .serve-content h3, .serve-content h3 .t-h2-bold { font-size: 36px; line-height: 36px; letter-spacing: -0.03em; }   /* keeps Light + Bold, steps size down to H3 (36/36) */
   /* Phones have no hover: always show the details */
   .serve-reveal { grid-template-rows: 1fr; opacity: 1; }
   .serve-hint { display: none; }
-  .serve-card::before { background: linear-gradient(180deg, rgba(241, 238, 252, .1) 0%, rgba(241, 238, 252, .92) 35%); }
   .serve-card .rb { white-space: normal; }
   .labs { padding-block: 64px; }
   .labs-title { hyphens: manual; -webkit-hyphens: manual; }   /* only "break-throughs" may split, via a soft hyphen */
@@ -1157,7 +1155,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
         </div>
       </nav>
       <div class="header-actions">
-        <a href="#" class="rb rb-primary rb-compact">
+        <a href="#" class="rb rb-primary rb-compact" aria-label="Request a demo">
           <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
           <span class="label t-link-s-medium">Request a demo</span>
         </a>
@@ -1322,12 +1320,12 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
     <div class="ig ig--row" role="group" aria-label="RAAPID platform: workflows on top of the intelligence layers, built on an enterprise foundation">
       <!-- Workflows -->
       <div class="ig-col ig-workflows">
-        <h3 class="ig-h">Workflows</h3>
+        <h3 class="ig-h t-h4-bold-upper">Workflows</h3>
         <ul class="ig-list">
-          <li data-key="risk"><p class="ig-t">Risk adjustment</p><p class="ig-s">Retrospective • Prospective • RADV</p></li>
-          <li data-key="coding"><p class="ig-t">Medical coding</p><p class="ig-s">Inpatient • Outpatient</p></li>
-          <li data-key="cdi"><p class="ig-t">Clinical documentation improvement</p></li>
-          <li data-key="payment"><p class="ig-t">Payment integrity</p><p class="ig-s">Pre-payment validation</p></li>
+          <li data-key="risk"><p class="ig-t t-body-m-bold">Risk adjustment</p><p class="ig-s t-body-xs-regular">Retrospective • Prospective • RADV</p></li>
+          <li data-key="coding"><p class="ig-t t-body-m-bold">Medical coding</p><p class="ig-s t-body-xs-regular">Inpatient • Outpatient</p></li>
+          <li data-key="cdi"><p class="ig-t t-body-m-bold">Clinical documentation improvement</p></li>
+          <li data-key="payment"><p class="ig-t t-body-m-bold">Payment integrity</p><p class="ig-s t-body-xs-regular">Pre-payment validation</p></li>
         </ul>
       </div>
 
@@ -1348,11 +1346,11 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 
       <!-- Intelligence -->
       <div class="ig-col ig-intel">
-        <h3 class="ig-h">Intelligence</h3>
+        <h3 class="ig-h t-h4-bold-upper">Intelligence</h3>
         <ul class="ig-list">
-          <li data-key="automation"><p class="ig-t">Workflow automation</p><p class="ig-s">Routes evidence-backed recommendations into review and coding workflows.</p></li>
-          <li data-key="neuro"><p class="ig-t">Neuro-Symbolic AI</p><p class="ig-s">Combines clinical pattern recognition with rule-based reasoning to evaluate supporting evidence and make recommendations traceable.</p></li>
-          <li data-key="doc-ai"><p class="ig-t">Document AI</p><p class="ig-s">Extracts and structures clinical information from unstructured records, preserving context and relationships.</p></li>
+          <li data-key="automation"><p class="ig-t t-body-m-bold">Workflow automation</p><p class="ig-s t-body-xs-regular">Routes evidence-backed recommendations into review and coding workflows.</p></li>
+          <li data-key="neuro"><p class="ig-t t-body-m-bold">Neuro-Symbolic AI</p><p class="ig-s t-body-xs-regular">Combines clinical pattern recognition with rule-based reasoning to evaluate supporting evidence and make recommendations traceable.</p></li>
+          <li data-key="doc-ai"><p class="ig-t t-body-m-bold">Document AI</p><p class="ig-s t-body-xs-regular">Extracts and structures clinical information from unstructured records, preserving context and relationships.</p></li>
         </ul>
       </div>
 
@@ -1371,10 +1369,10 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 
       <div class="ig-foundation" role="group" aria-label="Enterprise foundation">
         <div class="ig-fgrid">
-          <div data-f="f-security"><p class="ig-t">Security and compliance</p><p class="ig-s">HITRUST r2 certified • SOC 2<br>Type II • HIPAA safeguards</p></div>
-          <div data-f="f-integration"><p class="ig-t">Integration</p><p class="ig-s">EHR embedding • APIs • cloud-native</p></div>
-          <div data-f="f-analytics"><p class="ig-t">Analytics and reporting</p><p class="ig-s">Program and enterprise performance</p></div>
-          <div data-f="f-ready"><p class="ig-t">Enterprise ready</p><p class="ig-s">Single-tenant. No training on your data</p></div>
+          <div data-f="f-security"><p class="ig-t t-body-m-bold">Security and compliance</p><p class="ig-s t-body-xs-regular">HITRUST r2 certified • SOC 2<br>Type II • HIPAA safeguards</p></div>
+          <div data-f="f-integration"><p class="ig-t t-body-m-bold">Integration</p><p class="ig-s t-body-xs-regular">EHR embedding • APIs • cloud-native</p></div>
+          <div data-f="f-analytics"><p class="ig-t t-body-m-bold">Analytics and reporting</p><p class="ig-s t-body-xs-regular">Program and enterprise performance</p></div>
+          <div data-f="f-ready"><p class="ig-t t-body-m-bold">Enterprise ready</p><p class="ig-s t-body-xs-regular">Single-tenant. No training on your data</p></div>
         </div>
       </div>
     </div>
@@ -1389,7 +1387,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 
     <div class="sv-cols">
       <article class="sv-col" aria-labelledby="aud-plans-d">
-        <div class="sv-media sv-panel sv-panel--fit" style="--panel-bg: #e1e1e9;">
+        <div class="sv-media sv-panel sv-panel--fit" style="--panel-bg: var(--grey-100);">
           <img class="sv-thumb" src="img-new-health-plan-9838493.webp" alt="" width="1026" height="521" loading="lazy">
           <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Health Plans</p>
           <h3 id="aud-plans-d" class="t-h3-semibold">Capture risk accurately. Protect appropriate reimbursement.</h3>
@@ -1400,10 +1398,10 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
           <li><a href="#" class="t-link-s-regular"><span>Payment Integrity</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
           <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
         </ul>
-        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Health Plans</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-medium">Explore Health Plans</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
       </article>
       <article class="sv-col" aria-labelledby="aud-providers-d">
-        <div class="sv-media sv-panel sv-panel--fit" style="--panel-bg: #e1e1e9;">
+        <div class="sv-media sv-panel sv-panel--fit" style="--panel-bg: var(--grey-100);">
           <img class="sv-thumb" src="img-new-health-system-9838493.webp" alt="" width="1026" height="521" loading="lazy">
           <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="raapid-pentagon.svg" alt="">Providers &amp; Health Systems</p>
           <h3 id="aud-providers-d" class="t-h3-semibold">Strengthen documentation. Support accurate reimbursement.</h3>
@@ -1414,7 +1412,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
           <li><a href="#" class="t-link-s-regular"><span>Medical Coding (Inpatient &amp; Outpatient)</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
           <li><a href="#" class="t-link-s-regular"><span>Medical Coding Services</span><svg class="sv-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a></li>
         </ul>
-        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-bold">Explore Providers &amp; Health Systems</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+        <a href="#" class="rb rb-link sv-more"><span class="t-link-s-medium">Explore Providers &amp; Health Systems</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
       </article>
     </div>
 
@@ -1456,7 +1454,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 
   <!-- ---------- RAAPID Labs (isometric cubes image) ---------- -->
   <section class="container labs-wrap" aria-labelledby="labs-title">
-    <div class="labs labs--photo rb-violet">
+    <div class="labs labs--photo rb-navy">
       <h2 id="labs-title" class="labs-title t-h2-light split-head"><span class="t-h2-bold">Translating AI break&shy;throughs</span> into better healthcare decisions.</h2>
       <div class="labs-side">
         <p class="labs-text t-body-s-regular">Explore our impact center in advanced AI research, benchmark performance studies and specialized model development, in collaboration with global Healthcare AI research institutions and communities.</p>

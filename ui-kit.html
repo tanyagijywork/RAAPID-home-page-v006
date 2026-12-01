@@ -181,7 +181,7 @@ footer { margin-top: 96px; font: 400 12px/16px var(--mono); color: var(--ink-3);
    navy (or lifts to white on navy). Secondary = outline, Text link = text,
    both in the surface's accent colour.
    ========================================================= */
-:root { --raapid-violet: #5553d6; --raapid-navy: #21154a; }
+:root { --raapid-violet: #5e58e0; --raapid-navy: #21154a; }
 .rb-white  { --surface-bg: #ffffff; --rb-ring: var(--raapid-navy);
              --rb-pri-bg: var(--raapid-violet); --rb-pri-fg: #ffffff; --rb-pri-bg-h: var(--raapid-navy); --rb-pri-fg-h: #ffffff;
              --rb-sec-fg: var(--raapid-violet); --rb-sec-bd: var(--raapid-violet); --rb-sec-bg-h: var(--raapid-violet); --rb-sec-fg-h: #ffffff;
@@ -265,6 +265,14 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
 }
 .sw-value span:first-child { opacity: .7; }
 .sw-value:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.sw-steps { display: grid; gap: 8px; }
+.sw-steps-label { margin: 0; font: 400 12px/16px var(--mono); text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+.sw-step-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw-step { display: grid; justify-items: center; gap: 4px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.sw-step span { display: block; width: 28px; height: 28px; border-radius: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+.sw-step.is-base span { box-shadow: inset 0 0 0 2px currentColor; }
+.sw-step em { font: 400 11px/14px var(--mono); font-style: normal; opacity: .8; }
+.sw-step:hover span { transform: translateY(-2px); }
 .pairs { margin-top: 72px; }
 .pair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; margin-top: 16px; }
 .pair { border-radius: 12px; padding: 20px 24px; border: 1px solid var(--rule); }
@@ -272,6 +280,17 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
 .pair-meta { margin-top: 16px; display: flex; justify-content: space-between; gap: 12px; font: 400 12px/16px var(--mono); }
 .pair-badge { flex: none; align-self: flex-start; white-space: nowrap; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.85); color: #111; }
 .pair-badge.fail { background: #ffe1e1; color: #8a1111; }
+.supporting { margin-top: 72px; }
+.sup-title { margin: 32px 0 12px; font: 600 16px/22px var(--raapid-font); color: var(--ink); }
+.sup-title span { font-weight: 400; color: var(--ink-3); margin-left: 8px; }
+.sup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.sup-chip { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.sup-chip:hover { border-color: var(--ink-3); }
+.sup-swatch { flex: none; width: 48px; height: 48px; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); background: #ffffff; }
+.sup-swatch.sup-on-dark { background: #21154a; padding: 10px; }
+.sup-swatch > span { display: block; width: 100%; height: 100%; border-radius: 4px; }
+.sup-meta { display: grid; gap: 2px; font: 400 13px/18px var(--raapid-font); color: var(--ink-2); }
+.sup-meta strong { font-weight: 600; color: var(--ink); }
 .note-box { margin-top: 24px; padding: 16px 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--rule); color: var(--ink-2); font: 400 14px/22px var(--raapid-font); max-width: 900px; }
 @media (max-width: 860px) {
   .swatch-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; min-height: 0; }
@@ -372,7 +391,7 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
     <div id="groups"></div>
 
     <section class="group" id="css">
-      <div class="group-head"><h2>CSS</h2><span>Paste into your stylesheet</span></div>
+      <div class="group-head"><h2>CSS</h2></div>
       <div class="code-block">
         <button class="btn" id="copyAll" type="button">Copy CSS</button>
         <pre id="cssOut"></pre>
@@ -399,14 +418,27 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
 
     <div class="swatch-grid" id="swatches"></div>
 
+    <section class="supporting">
+      <div class="group-head"><h2>Supporting colours</h2></div>
+      <h3 class="sup-title">Grey</h3>
+      <div class="sup-grid">
+        <button type="button" class="sup-chip" data-copy="#FFFFFF"><span class="sup-swatch"><span style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #d9d9d9"></span></span><span class="sup-meta"><strong>White</strong><span>#FFFFFF</span><span>Grey 0 · page background, text and buttons on dark</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#F4F4F6"><span class="sup-swatch"><span style="background:#F4F4F6;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 50</strong><span>#F4F4F6</span><span>Hover fill</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#E1E1E9"><span class="sup-swatch"><span style="background:#E1E1E9;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 100</strong><span>#E1E1E9</span><span>Buyer panels, partners strip</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#D9D9D9"><span class="sup-swatch"><span style="background:#D9D9D9;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 150</strong><span>#D9D9D9</span><span>All dividers and borders</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#B8B6C2"><span class="sup-swatch"><span style="background:#B8B6C2;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 250</strong><span>#B8B6C2</span><span>Utility bar hover, search placeholder (on Midnight Indigo)</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#6B6B6B"><span class="sup-swatch"><span style="background:#6B6B6B;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 550</strong><span>#6B6B6B</span><span>Secondary text, descriptions, labels</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#111111"><span class="sup-swatch"><span style="background:#111111;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 950</strong><span>#111111</span><span>Body text, strong rules</span></span></button>
+      </div>
+    </section>
+
     <section class="pairs">
-      <div class="group-head"><h2>Accessible pairings</h2><span>Text contrast, WCAG 2.1 · AA needs 4.5 : 1 (3 : 1 for large text)</span></div>
+      <div class="group-head"><h2>Accessible pairings</h2></div>
       <div class="pair-grid" id="pairs"></div>
-      <p class="note-box" id="colourNote"></p>
     </section>
 
     <section class="group" id="colour-css">
-      <div class="group-head"><h2>CSS</h2><span>Paste into your stylesheet</span></div>
+      <div class="group-head"><h2>CSS</h2></div>
       <div class="code-block">
         <button class="btn" id="copyColourCss" type="button">Copy CSS</button>
         <pre id="colourCssOut"></pre>
@@ -428,19 +460,19 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
     <section class="intro">
       <p class="t-eyebrow">Components / Buttons</p>
       <h1 class="t-h1-light">Buttons</h1>
-      <p class="t-body-s-regular">The RAAPID button set, as used on the home page, shown on each brand surface. Labels use <b>Link S Medium</b>. Each button is shown in its Default and Hover states; you can also hover any button to try it live. Click a class name to copy it.</p>
+      <p class="t-body-s-regular">The RAAPID button set, shown on each brand surface. Labels use <b>Link S Medium</b>. Each button is shown in its Default and Hover states; you can also hover any button to try it live. Click a class name to copy it.</p>
       <div class="facts">
         <div>Variants<strong>Primary · Secondary · Text link · Compact</strong></div>
         <div>Surfaces<strong>White · Violet · Navy</strong></div>
         <div>Label<strong>Link S Medium</strong></div>
-        <div>Primary fill<strong>RAAPID violet #5553D6</strong></div>
+        <div>Primary fill<strong>RAAPID violet #5E58E0</strong></div>
       </div>
     </section>
 
     <div id="surfaces"></div>
 
     <section class="anatomy">
-      <div class="group-head"><h2>Anatomy</h2><span>All values on the 4px grid</span></div>
+      <div class="group-head"><h2>Anatomy</h2></div>
       <div class="anatomy-grid">
         <div><dl><dt>Label</dt><dd>Link S Medium · 18/23</dd></dl></div>
         <div><dl><dt>Padding (primary)</dt><dd>20 · 28 · 20 · 24</dd></dl></div>
@@ -452,23 +484,23 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
         <div><dl><dt>Icon hover</dt><dd>Strokes move 3px inwards · 0.3s</dd></dl></div>
       </div>
       <ul class="rules-list">
-        <li><b>One primary per view.</b> Use Primary for the main action (Request a demo); Secondary for “Explore…” actions; Text link for “Read more” style follow-ons.</li>
-        <li><b>Primary is RAAPID violet</b> with white text on white and navy surfaces. On a violet surface it flips to <b>white with navy text</b>, so it never blends into its background.</li>
-        <li><b>Hover deepens</b>: violet → navy on white; white → navy on violet; violet → white on navy.</li>
-        <li><b>Secondary and Text link</b> take the surface's accent: violet on white, white on violet and navy.</li>
+        <li><b>One primary per view.</b> Use Primary for the main action (Request a demo); Text link for follow-on actions under content (Explore…, Read…); Secondary where an action needs more weight than a text link but must not compete with the primary.</li>
+        <li><b>Primary is RAAPID violet</b> with white text on white and navy surfaces (and dark photos). On a violet surface it flips to <b>white with navy text</b>, so it never blends into its background.</li>
+        <li><b>Hover deepens</b>: violet → navy on white; white → navy on violet; violet → white on navy and dark photos.</li>
+        <li><b>Secondary and Text link</b> take the surface's accent: violet on white, white on violet, navy and dark photos.</li>
         <li><b>Compact</b> is for tight spaces such as the phone header, where the label can be hidden and the icon kept (with an accessible label).</li>
       </ul>
     </section>
 
     <section class="group" id="btn-css">
-      <div class="group-head"><h2>CSS</h2><span>Paste into your stylesheet</span></div>
+      <div class="group-head"><h2>CSS</h2></div>
       <div class="code-block">
         <button class="btn" id="copyBtnCss" type="button">Copy CSS</button>
         <pre id="btnCssOut"></pre>
       </div>
     </section>
 
-    <footer>RAAPID-V002 · Buttons match RAAPID-Website-HomePage-V003 · Violet #5553D6 · Navy #21154A</footer>
+    <footer>RAAPID-V002 · Violet #5E58E0 · Navy #21154A</footer>
   </main>
 </div>
 
@@ -553,7 +585,7 @@ GROUPS.forEach(g => {
   }).join("");
   groupsEl.insertAdjacentHTML("beforeend", `
     <section class="group" id="${gid}">
-      <div class="group-head"><h2>${g.name}</h2><span>${g.note} · ${g.styles.length}</span></div>
+      <div class="group-head"><h2>${g.name}</h2></div>
       ${rows}
     </section>`);
 });
@@ -625,7 +657,7 @@ document.getElementById("themeBtn").addEventListener("click", () => {
 // ================= Buttons tab =================
 const SURFACES = [
   { key: "white",  name: "On white",          hex: "#FFFFFF", note: "Default page background" },
-  { key: "violet", name: "On RAAPID violet",  hex: "#5553D6", note: "Labs band, feature callouts" },
+  { key: "violet", name: "On RAAPID violet",  hex: "#5E58E0", note: "Labs band, feature callouts" },
   { key: "navy",   name: "On navy",           hex: "#21154A", note: "Footer, dark sections" },
 ];
 const VARIANTS = [
@@ -640,7 +672,6 @@ document.getElementById("surfaces").innerHTML = SURFACES.map(sf => `
   <section class="surface rb-${sf.key}" id="surface-${sf.key}">
     <div class="surface-head">
       <h2><span class="swatch" style="background:${sf.hex}"></span>${sf.name}</h2>
-      <span>${sf.hex} · ${sf.note} · add <code>.rb-${sf.key}</code> to the section</span>
     </div>
     <div class="surface-body">
       <div class="btn-grid">
@@ -676,10 +707,12 @@ document.getElementById("copyBtnCss").addEventListener("click", () => copy(docum
 
 // ================= Colours tab =================
 const COLOURS = [
-  { key: "violet", cls: "sw-primary", role: "Primary colour", name: "RAAPID Violet",   hex: "#5E58E0", pantone: "Pantone 2366 C", fg: "#FFFFFF", v: "--raapid-violet" },
+  { key: "violet", cls: "sw-primary", role: "Primary colour", name: "RAAPID Violet",   hex: "#5E58E0", pantone: "Pantone 2366 C", fg: "#FFFFFF", v: "--raapid-violet",
+    steps: [["100","#E7E4F7","footer headline, hero curves"],["150","#D6D1F1","footer links, contact, icons"],["300","#AB9CFF","footer column headings, copyright"],["400","#8E8AE9","hero streaks"],["550","#5E58E0","base"]] },
   { key: "white",  cls: "sw-white",   role: "Light base",     name: "True White",      hex: "#F6F4F4", pantone: "",               fg: "#21154A", v: "--raapid-true-white" },
   { key: "green",  cls: "sw-green",   role: "Accent colour",  name: "Signal Green",    hex: "#CEDE00", pantone: "Pantone 381 C",  fg: "#21154A", v: "--raapid-signal-green" },
-  { key: "indigo", cls: "sw-indigo",  role: "Dark base",      name: "Midnight Indigo", hex: "#21154A", pantone: "Pantone 2765 C", fg: "#FFFFFF", v: "--raapid-midnight-indigo" },
+  { key: "indigo", cls: "sw-indigo",  role: "Dark base",      name: "Midnight Indigo", hex: "#21154A", pantone: "Pantone 2765 C", fg: "#FFFFFF", v: "--raapid-midnight-indigo",
+    steps: [["700","#4D446E","tint · lines on dark"],["900","#21154A","base"]] },
 ];
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const relLum = h => { const c = hexRgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
@@ -690,6 +723,7 @@ document.getElementById("swatches").innerHTML = COLOURS.map(c => {
   const rows = [["HEX", c.hex], ["RGB", `${r} ${g} ${b}`], ["CSS", `var(${c.v})`]].concat(c.pantone ? [["Pantone", c.pantone]] : []);
   return `<article class="sw ${c.cls}" style="background:${c.hex};color:${c.fg}">
     <div><p class="sw-role">${c.role}</p><p class="sw-name t-h3-semibold">${c.name}</p></div>
+    ${c.steps ? `<div class="sw-steps"><p class="sw-steps-label">Tints</p><div class="sw-step-row">${c.steps.map(([n, h, u]) => `<button type="button" class="sw-step${h === c.hex ? " is-base" : ""}" data-copy="${h}" title="${c.name.split(" ").pop()} ${n} · ${h} · ${u}"><span style="background:${h}"></span><em>${n}</em></button>`).join("")}</div></div>` : ""}
     <div class="sw-values">${rows.map(([k, v]) => `<button type="button" class="sw-value" data-copy="${v}" title="Copy"><span>${k}</span><span>${v}</span></button>`).join("")}</div>
   </article>`;
 }).join("");
@@ -703,6 +737,14 @@ const PAIRS = [
   ["#21154A", "#CEDE00", "Midnight Indigo on Signal Green", "Highlights, tags"],
   ["#5E58E0", "#21154A", "RAAPID Violet on Midnight Indigo", "Decorative only"],
   ["#CEDE00", "#F6F4F4", "Signal Green on True White", "Avoid for text"],
+  ["#111111", "#FFFFFF", "Grey 950 on White", "Body text"],
+  ["#6B6B6B", "#FFFFFF", "Grey 550 on White", "Secondary text, descriptions, labels"],
+  ["#111111", "#F4F4F6", "Grey 950 on Grey 50", "List rows on hover"],
+  ["#111111", "#E1E1E9", "Grey 950 on Grey 100", "Partners strip"],
+  ["#B8B6C2", "#21154A", "Grey 250 on Midnight Indigo", "Utility bar hover, search placeholder"],
+  ["#E7E4F7", "#21154A", "Violet 100 on Midnight Indigo", "Footer headline"],
+  ["#D6D1F1", "#21154A", "Violet 150 on Midnight Indigo", "Footer links, contact, icons"],
+  ["#AB9CFF", "#21154A", "Violet 300 on Midnight Indigo", "Footer column headings, copyright"],
 ];
 document.getElementById("pairs").innerHTML = PAIRS.map(([fg, bg, label, use]) => {
   const r = contrast(fg, bg);
@@ -713,11 +755,12 @@ document.getElementById("pairs").innerHTML = PAIRS.map(([fg, bg, label, use]) =>
       <span class="pair-badge ${grade === "Fail" ? "fail" : ""}">${r.toFixed(1)} : 1 · ${grade}</span></div>
   </div>`;
 }).join("");
-document.getElementById("colourNote").textContent =
-  "Note: the home page currently uses #5553D6 for violet (sampled earlier from a screenshot) and #FFFFFF / #1A0649 in places. " +
-  "The official values above are #5E58E0, #F6F4F4 and #21154A.";
-
-const colourCss = ":root {\n" + COLOURS.map(c => `  ${c.v}: ${c.hex};${" ".repeat(Math.max(1, 28 - c.v.length - c.hex.length))}/* ${c.role} · ${c.name}${c.pantone ? " · " + c.pantone : ""} */`).join("\n") + "\n}";
+const SUPPORTING = [...document.querySelectorAll(".sup-chip")].map(b => ({ v: "--raapid-" + b.querySelector("strong").textContent.toLowerCase().replace(/\s+/g, "-"), hex: b.dataset.copy, use: b.querySelectorAll(".sup-meta span")[1].textContent }));
+const colourCss = ":root {\n" + COLOURS.map(c => `  ${c.v}: ${c.hex};${" ".repeat(Math.max(1, 28 - c.v.length - c.hex.length))}/* ${c.role} · ${c.name}${c.pantone ? " · " + c.pantone : ""} */`).join("\n") +
+  "\n  /* tints & shades */\n" + COLOURS.filter(c => c.steps).flatMap(c => c.steps.filter(([, h]) => h !== c.hex).map(([n, h, u]) => `  --raapid-${c.key}-${n}: ${h};   /* ${u} */`)).join("\n") +
+  "\n  /* supporting */\n" + SUPPORTING.map(c => `  ${c.v}: ${c.hex};   /* ${c.use} */`).join("\n") + "\n}";
+document.querySelectorAll(".sw-step").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy, b.dataset.copy + " copied")));
+document.querySelectorAll(".sup-chip").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy, b.dataset.copy + " copied")));
 document.getElementById("colourCssOut").textContent = colourCss;
 document.getElementById("copyColourCss").addEventListener("click", () => copy(colourCss, "Colour CSS copied"));
 
